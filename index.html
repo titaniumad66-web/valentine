@@ -103,7 +103,6 @@ button{
 <div class="layer hearts"></div>
 <div class="layer balloons"></div>
 
-<!-- soft romantic music -->
 <audio id="music" loop>
   <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c1a1d3a5f.mp3" type="audio/mpeg">
 </audio>
@@ -115,7 +114,6 @@ const hearts=document.querySelector(".hearts");
 const balloons=document.querySelector(".balloons");
 const music=document.getElementById("music");
 
-// huge escape area 😈
 function moveNo(){
   const x=Math.random()*320;
   const y=Math.random()*160;
@@ -125,25 +123,36 @@ function moveNo(){
 noBtn.addEventListener("mouseover",moveNo);
 noBtn.addEventListener("touchstart",moveNo);
 
-// start music on first interaction (mobile-friendly)
 document.body.addEventListener("click",()=>music.play(),{once:true});
 
 yesBtn.addEventListener("click",()=>{
   document.body.innerHTML=`
-    <h1 style="color:white;text-align:center;margin-top:38vh">
-      YAYYYY 😍💖<br>
-      You just made my heart very happy 🌹✨
-      <br><br>
-      <small>Opening WhatsApp…</small>
-    </h1>
+    <div style="
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      padding:30px;
+      color:white;
+      font-family:Poppins, sans-serif;
+    ">
+      <div>
+        <h1>YAYYY 😍💖</h1>
+        <p style="font-size:18px;line-height:1.7;max-width:520px;">
+          Today you didn’t just click a button —  
+          you made my heart smile a little brighter.  
+          Thank you for choosing me, for this moment,  
+          and for making this Valentine’s Day feel truly special.  
+          No matter what comes next, this small “yes”  
+          will always mean more to me than words can say 🌹✨
+        </p>
+      </div>
+    </div>
   `;
   launchConfetti();
-
-  // 👉 EDIT THIS NUMBER & MESSAGE
-  setTimeout(()=>{
-    window.location.href=
-    "https://wa.me/917387752527?text=I%20said%20YES%20❤️%20Happy%20Valentine’s%20Day!";
-  },2200);
+  startCakeCandles();
 });
 
 function launchConfetti(){
@@ -157,7 +166,6 @@ function launchConfetti(){
   }
 }
 
-// hearts
 setInterval(()=>{
   const h=document.createElement("span");
   h.innerHTML="❤️";
@@ -167,7 +175,6 @@ setInterval(()=>{
   setTimeout(()=>h.remove(),7000);
 },260);
 
-// balloons
 setInterval(()=>{
   const b=document.createElement("span");
   b.innerHTML="🎈";
@@ -176,16 +183,21 @@ setInterval(()=>{
   setTimeout(()=>b.remove(),7000);
 },520);
 
-// sparkles inside box
-setInterval(()=>{
-  const s=document.createElement("div");
-  s.className="sparkle";
-  s.innerHTML="✨";
-  s.style.left=Math.random()*90+"%";
-  s.style.top=Math.random()*90+"%";
-  document.querySelector(".container").appendChild(s);
-  setTimeout(()=>s.remove(),2000);
-},700);
+function startCakeCandles(){
+  setInterval(()=>{
+    const item=document.createElement("span");
+    const emojis=["🎂","🕯️"];
+    item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.position="fixed";
+    item.style.left=Math.random()*100+"vw";
+    item.style.bottom="-40px";
+    item.style.fontSize=(Math.random()*22+20)+"px";
+    item.style.opacity="0.9";
+    item.style.animation="float 7s linear";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),7000);
+  },500);
+}
 </script>
 
 </body>
